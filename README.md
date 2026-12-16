@@ -1,0 +1,243 @@
+# Kling 4.5 API
+
+**One take, up to 45 seconds, with sound.**
+Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
+
+[Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
+
+Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included.
+
+> Kling 4.5 is a Preview by Kuaishou: what it renders and what it costs may still change.
+
+## Made on loopling
+
+<a href="https://loopling.ai/developers/models/kling-4.5"><img src="assets/kling-4.5-red-kite.webp" width="640" alt="A red kite leaving a sea cliff, one 45-second take, made with Kling 4.5"></a>
+
+**A red kite leaves a sea cliff, one 45-second take.** The film on the [Kling 4.5 page](https://loopling.ai/developers/models/kling-4.5), rendered by loopling from text alone at `1080p`, `16:9`. Its prompt:
+
+> One unbroken 45-second take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.
+
+## Price per second
+
+<!-- prices:start table models=kling-4.5 -->
+| Model | `model` | 480p | 1080p | Length |
+| --- | --- | ---: | ---: | --- |
+| Kling 4.5 | `kling-4.5` | $0.0377 | $0.1516 | 3–45 s |
+
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
+
+A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.19 at 480p and $0.76 at 1080p<!-- prices:end -->. A first frame or a last frame costs nothing extra.
+
+<!-- prices:start volume model=kling-4.5 -->
+| Paid top-ups in the last 30 days | Below Kling's limited-time price | 480p | 1080p |
+| --- | ---: | ---: | ---: |
+| Pay as you go | 23% | $0.0377 | $0.1516 |
+| From $1,000 | 26% | $0.0362 | $0.1457 |
+| From $5,000 | 29% | $0.0347 | $0.1398 |
+
+Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
+
+The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling's regular price is higher.
+
+## At a glance
+
+| | Kling 4.5 |
+| --- | --- |
+| `model` | `kling-4.5` |
+| Length | 3–45 s, whole seconds |
+| Resolution | `480p` or `1080p` (`1080p` when you leave it out) |
+| Frame | 24 fps. A 16:9 clip is 1888×1072 at `1080p`, 848×480 at `480p` |
+| Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| Starts from | Text, a first frame, or a first and a last frame |
+| Prompt | Always required, up to 22,000 characters |
+| Sound | In every clip |
+
+## What it does not take
+
+- **No references.** `reference_image_urls`, `reference_video_urls` and `reference_audio_urls` are refused. For references, use Seedance 2.5, HappyWan or MAGI-2.
+- **No silent clips.** Leave `generate_audio` out: `false` is refused.
+- **No `adaptive` ratio.** Send one of the six fixed ratios.
+- **No 720p or 4K.** `480p` or `1080p` only.
+- **No `seed`, no `draft`, no `task`.** Kling 4.5 neither edits nor extends a clip.
+- **No prompt-free clip.** A first frame alone is not enough: send a prompt with it.
+
+## Quickstart
+
+You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
+
+### curl
+
+```bash
+# 1. Submit and keep the id (jq reads the JSON).
+R=$(curl -s https://loopling.ai/v1/video/generations \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "kling-4.5",
+    "prompt": "A paper boat drifts down a rain-soaked street at dusk, the camera low beside it.",
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "duration": 5
+  }')
+ID=$(echo "$R" | jq -r '.id // empty')
+[ -n "$ID" ] || echo "$R"
+
+# 2. Poll every 5 seconds while it is queued or running.
+s=${ID:+queued}
+while [ "$s" = queued ] || [ "$s" = running ]; do
+  sleep 5
+  s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r .status)
+done
+
+# 3. Download the MP4.
+[ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
+  -H "Authorization: Bearer $LOOPLING_API_KEY" \
+  -o boat.mp4
+```
+
+### Python
+
+```python
+import os
+import time
+
+import requests
+
+API = "https://loopling.ai/v1/video/generations"
+HEADERS = {"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"}
+
+# 1. Submit
+res = requests.post(
+    API,
+    headers=HEADERS,
+    json={
+        "model": "kling-4.5",
+        "prompt": "A paper boat drifts down a rain-soaked street at dusk, the camera low beside it.",
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "duration": 5,
+    },
+)
+res.raise_for_status()
+generation_id = res.json()["id"]
+
+# 2. Poll
+while True:
+    gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+    if gen["status"] == "succeeded":
+        break
+    if gen["status"] in ("failed", "cancelled"):
+        raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
+    time.sleep(5)
+
+# 3. Download. The link is signed for 15 minutes.
+with open("boat.mp4", "wb") as f:
+    f.write(requests.get(gen["video"]["url"]).content)
+```
+
+### Node
+
+Node 18 or later. No package to install.
+
+```javascript
+import fs from 'node:fs'
+
+const API = 'https://loopling.ai/v1/video/generations'
+const key = process.env.LOOPLING_API_KEY
+if (!key) throw new Error('Set LOOPLING_API_KEY first.')
+const headers = { Authorization: `Bearer ${key}` }
+
+// 1. Submit
+const res = await fetch(API, {
+  method: 'POST',
+  headers: { ...headers, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    model: 'kling-4.5',
+    prompt: 'A paper boat drifts down a rain-soaked street at dusk, the camera low beside it.',
+    aspect_ratio: '16:9',
+    resolution: '1080p',
+    duration: 5,
+  }),
+})
+const generation = await res.json()
+if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+
+// 2. Poll
+let gen
+for (;;) {
+  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  if (gen.status === 'succeeded') break
+  if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
+  await new Promise((r) => setTimeout(r, 5000))
+}
+
+// 3. Download. The link is signed for 15 minutes.
+const file = await fetch(gen.video.url)
+await fs.promises.writeFile('boat.mp4', Buffer.from(await file.arrayBuffer()))
+```
+
+### From a first and a last frame, in Python
+
+Both are public `http` or `https` images. The clip opens on the first and closes on the last. Send `first_frame_url` alone to set only the opening.
+
+```python
+import os
+
+import requests
+
+res = requests.post(
+    "https://loopling.ai/v1/video/generations",
+    headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
+    json={
+        "model": "kling-4.5",
+        "prompt": "The kite in the first frame climbs on the wind until it is the speck in the last",
+        "first_frame_url": "https://example.com/first.png",
+        "last_frame_url": "https://example.com/last.png",
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "duration": 10,
+    },
+)
+res.raise_for_status()
+print(res.json()["id"])  # poll it as in the quickstart
+```
+
+## Examples
+
+The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.py`](examples/quickstart.py), [`quickstart.mjs`](examples/quickstart.mjs) and [`frames_to_video.py`](examples/frames_to_video.py).
+
+## Questions
+
+**What does the Kling 4.5 API cost per second?**
+Pay as you go, Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once.
+
+**How long can one Kling 4.5 clip be?**
+3 to 45 seconds, in whole seconds, as one take. Send the length as `duration`.
+
+**Does Kling 4.5 take reference images?**
+No. It starts from text, a first frame, or a first and a last frame; a request with references is refused.
+
+**Can I turn the sound off?**
+No. Every Kling 4.5 clip has sound, and `generate_audio: false` is refused.
+
+**Can Kling 4.5 edit or extend a clip?**
+No. It takes no `task`. Seedance 2.5 does both.
+
+## What you don't pay for
+
+- A failed generation. It reads `failed` with `ink_charged: 0`.
+- A deposit or a processing fee.
+- Credit that expires. Yours doesn't.
+
+Clips carry no watermark and are kept 7 days: download them.
+
+## More models on the same key
+
+Seedance 2.5, Seedance 2.0, HappyWan and MAGI-2: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) · [happywan-api](https://github.com/loopling-ai/happywan-api) · [magi-2-api](https://github.com/loopling-ai/magi-2-api). The finished film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+
+---
+
+loopling is an independent API provider, not affiliated with the models' makers.
