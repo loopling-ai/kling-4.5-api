@@ -198,17 +198,19 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
     json={
         "model": "kling-4.5",
-        "prompt": "The kite in the first frame climbs on the wind until it is the speck in the last",
-        "first_frame_url": "https://example.com/first.png",
-        "last_frame_url": "https://example.com/last.png",
+        "prompt": "The girl lets the kite go and the camera lifts past it, out over the sea, to the hot-air balloon of the last frame",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/kling-4.5-api/main/assets/kling-4.5-red-kite.webp",
+        "last_frame_url": "https://raw.githubusercontent.com/loopling-ai/muse-video-2-api/main/assets/muse-video-2-balloon-sea-cliff.webp",
         "aspect_ratio": "16:9",
-        "resolution": "1080p",
-        "duration": 10,
+        "resolution": "480p",
+        "duration": 5,
     },
 )
 res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
+
+As pasted, 5 seconds at 480p: <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.19<!-- prices:end -->. The two frames are stills we host; put your own links in their place.
 
 ## Examples
 

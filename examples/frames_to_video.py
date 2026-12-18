@@ -1,6 +1,7 @@
 """Kling 4.5 from a first and a last frame. Needs LOOPLING_API_KEY and the requests package.
 
 Both frames are public http(s) images. Kling 4.5 takes no references, so frames are its only image input.
+The two here are stills from this repository and its Muse Video 2 sibling: put your own links in their place.
 """
 import os
 import time
@@ -15,12 +16,12 @@ res = requests.post(
     headers=HEADERS,
     json={
         "model": "kling-4.5",
-        "prompt": "The kite in the first frame climbs on the wind until it is the speck in the last",
-        "first_frame_url": "https://example.com/first.png",
-        "last_frame_url": "https://example.com/last.png",
+        "prompt": "The girl lets the kite go and the camera lifts past it, out over the sea, to the hot-air balloon of the last frame",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/kling-4.5-api/main/assets/kling-4.5-red-kite.webp",
+        "last_frame_url": "https://raw.githubusercontent.com/loopling-ai/muse-video-2-api/main/assets/muse-video-2-balloon-sea-cliff.webp",
         "aspect_ratio": "16:9",
-        "resolution": "1080p",
-        "duration": 10,
+        "resolution": "480p",
+        "duration": 5,
     },
 )
 res.raise_for_status()
