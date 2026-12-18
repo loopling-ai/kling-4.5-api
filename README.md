@@ -24,7 +24,7 @@ Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 48
 | --- | --- | ---: | ---: | --- |
 | Kling 4.5 | `kling-4.5` | $0.0377 | $0.1516 | 3–45 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
 <!-- prices:end -->
 
 A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.19 at 480p and $0.76 at 1080p<!-- prices:end -->. A first frame or a last frame costs nothing extra.
@@ -36,7 +36,7 @@ A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.19 at 480p and $0
 | From $1,000 | 26% | $0.0362 | $0.1457 |
 | From $5,000 | 29% | $0.0347 | $0.1398 |
 
-Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
 <!-- prices:end -->
 
 The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling's regular price is higher.
@@ -56,11 +56,11 @@ The percentages are measured against Kling's own limited-time API price, read De
 
 ## What it does not take
 
-- **No references.** `reference_image_urls`, `reference_video_urls` and `reference_audio_urls` are refused. For references, use Seedance 2.5, HappyWan or MAGI-2.
+- **No references.** `reference_image_urls`, `reference_video_urls` and `reference_audio_urls` are refused. For references, use Seedance 2.5, HappyWan, MAGI-2 or Muse Video 2.
 - **No silent clips.** Leave `generate_audio` out: `false` is refused.
 - **No `adaptive` ratio.** Send one of the six fixed ratios.
 - **No 720p or 4K.** `480p` or `1080p` only.
-- **No `seed`, no `draft`, no `task`.** Kling 4.5 neither edits nor extends a clip.
+- **No `draft`, no `task`.** Kling 4.5 neither edits nor extends a clip.
 - **No prompt-free clip.** A first frame alone is not enough: send a prompt with it.
 
 ## Quickstart
@@ -234,9 +234,22 @@ No. It takes no `task`. Seedance 2.5 does both.
 
 Clips carry no watermark and are kept 7 days: download them.
 
-## More models on the same key
+## Same key, other models
 
-Seedance 2.5, Seedance 2.0, HappyWan and MAGI-2: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) · [happywan-api](https://github.com/loopling-ai/happywan-api) · [magi-2-api](https://github.com/loopling-ai/magi-2-api). Studio 1, the finished film from one brief: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+<!-- prices:start siblings self=kling-4.5 -->
+| Model | `model` | From, per second | Length | Code |
+| --- | --- | ---: | --- | --- |
+| Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
+| HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
+| Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
+
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
+<!-- prices:end -->
 
 ---
 
