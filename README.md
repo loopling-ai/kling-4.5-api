@@ -51,7 +51,7 @@ The percentages are measured against Kling's own limited-time API price, read De
 | Frame | 24 fps. A 16:9 clip is 1888×1072 at `1080p`, 848×480 at `480p` |
 | Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
 | Starts from | Text, a first frame, or a first and a last frame |
-| Prompt | Always required, up to 22,000 characters |
+| Prompt | Always required, up to <!-- prices:start chars model=kling-4.5 -->22,000<!-- prices:end --> characters |
 | Sound | In every clip |
 
 ## What it does not take
