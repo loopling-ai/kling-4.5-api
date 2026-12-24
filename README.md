@@ -1,11 +1,11 @@
 # Kling 4.5 API
 
+Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included.
+
 **One take, up to 45 seconds, with sound.**
 Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
-
-Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included.
 
 > Kling 4.5 is a Preview by Kuaishou: what it renders and what it costs may still change.
 
@@ -136,7 +136,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("boat.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -179,7 +179,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('boat.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -239,7 +239,7 @@ No. It takes no `task`. Seedance 2.5 does both.
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 
