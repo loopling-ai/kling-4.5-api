@@ -233,6 +233,10 @@ No. Every Kling 4.5 clip has sound, and `generate_audio: false` is refused.
 **Can Kling 4.5 edit or extend a clip?**
 No. It takes no `task`. Seedance 2.5 does both.
 
+### Is Kling 4.5 on OpenRouter?
+
+It was not in OpenRouter's list of video models on December 25, 2026. Code written for OpenRouter runs here: send the same request to `https://loopling.ai/v1/videos`, with a loopling key and `"model": "kling-4.5"`. [The three lines to change](https://github.com/loopling-ai/openai-compatible-video-api#from-openrouter-the-same-request).
+
 ## What you don't pay for
 
 - A failed generation. It reads `failed` with `ink_charged: 0`.
