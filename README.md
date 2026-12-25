@@ -41,6 +41,8 @@ Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in t
 
 The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling has ended that offer. Requests created from January 1, 2027, 00:00 UTC cost $0.0508 a second at 480p and $0.1894 at 1080p, 23% below Kling's list price of $0.066 and $0.246 (read December 24, 2026).
 
+What a video costs, from 5 seconds to a minute, with Kling 4.0 beside Kling 4.5: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing).
+
 ## At a glance
 
 | | Kling 4.5 |
@@ -65,7 +67,7 @@ The percentages are measured against Kling's own limited-time API price, read De
 
 ## Quickstart
 
-You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
+You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`. Step by step: [Kling 4.5 API access](https://loopling.ai/developers/guides/kling-4.5-api-access).
 
 ### curl
 
