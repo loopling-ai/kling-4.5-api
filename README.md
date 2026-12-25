@@ -1,6 +1,6 @@
 # Kling 4.5 API
 
-Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included.
+Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included. From January 1, 2027, 00:00 UTC: $0.0508 and $0.1894.
 
 **One take, up to 45 seconds, with sound.**
 Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
@@ -39,7 +39,7 @@ A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.19 at 480p and $0
 Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
 
-The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling's regular price is higher.
+The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling has ended that offer. Requests created from January 1, 2027, 00:00 UTC cost $0.0508 a second at 480p and $0.1894 at 1080p, 23% below Kling's list price of $0.066 and $0.246 (read December 24, 2026).
 
 ## At a glance
 
