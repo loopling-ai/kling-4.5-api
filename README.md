@@ -1,6 +1,6 @@
 # Kling 4.5 API
 
-Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, pay as you go, sound included. From January 1, 2027, 00:00 UTC: $0.0508 and $0.1894.
+Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, pay as you go, sound included. <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> below official, the same for every account. Kling's own API price: $0.066 and $0.246 (read December 24, 2026).
 
 **One take, up to 45 seconds, with sound.**
 Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
@@ -17,29 +17,28 @@ Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, 
 
 > One unbroken 45-second take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.
 
-## Price per second
+## Kling 4.5 API price per second
 
 <!-- prices:start table models=kling-4.5 -->
 | Model | `model` | 480p | 1080p | Length |
 | --- | --- | ---: | ---: | --- |
-| Kling 4.5 | `kling-4.5` | $0.0377 | $0.1516 | 3–45 s |
+| Kling 4.5 | `kling-4.5` | $0.0295 | $0.1398 | 3–45 s |
 
 US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.19 at 480p and $0.76 at 1080p<!-- prices:end -->. A first frame or a last frame costs nothing extra.
+A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.15 at 480p and $0.70 at 1080p<!-- prices:end -->. A first frame or a last frame costs nothing extra.
 
 <!-- prices:start volume model=kling-4.5 -->
-| Paid top-ups in the last 30 days | Below Kling's limited-time price | 480p | 1080p |
-| --- | ---: | ---: | ---: |
-| Pay as you go | 23% | $0.0377 | $0.1516 |
-| From $1,000 | 26% | $0.0362 | $0.1457 |
-| From $5,000 | 29% | $0.0347 | $0.1398 |
+| US dollars per second | 480p | 1080p |
+| --- | ---: | ---: |
+| Official price | $0.0660 | $0.2460 |
+| loopling | $0.0295 | $0.1398 |
 
-Kling 4.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Kling 4.5: 43% to 55% below the official price, the same for every account. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-The percentages are measured against Kling's own limited-time API price, read December 16, 2026 on [Kling's page](https://kling.ai/dev/model-release/kling-4-5-preview). Kling has ended that offer. Requests created from January 1, 2027, 00:00 UTC cost $0.0508 a second at 480p and $0.1894 at 1080p, 23% below Kling's list price of $0.066 and $0.246 (read December 24, 2026).
+The official price is Kling's own API price for Kling 4.5, read December 24, 2026 on [Kling's pricing page](https://kling.ai/dev/pricing).
 
 What a video costs, from 5 seconds to a minute, with Kling 4.0 beside Kling 4.5: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing).
 
@@ -225,7 +224,7 @@ res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
 
-As pasted, 5 seconds at 480p: <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.19<!-- prices:end -->. The two frames are stills we host; put your own links in their place.
+As pasted, 5 seconds at 480p: <!-- prices:start cost model=kling-4.5 resolution=480p seconds=5 -->$0.15<!-- prices:end -->. The two frames are stills we host; put your own links in their place.
 
 ## Examples
 
@@ -233,20 +232,53 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What does the Kling 4.5 API cost per second?**
-Pay as you go, Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0377 a second at 480p and $0.1516 at 1080p<!-- prices:end -->, sound included. Each clip is billed per delivered second, rounded up to the cent once.
+### What is Kling 4.5?
 
-**How long can one Kling 4.5 clip be?**
+Kling 4.5 is Kuaishou's video model, in Preview. It turns text, a first frame, or a first and a last frame into one take of 3–45 seconds at up to 1080p, always with sound. On the loopling API, its model id is `kling-4.5`.
+
+### What does the Kling 4.5 API cost per second?
+
+Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, sound included, the same for every account. Each clip is billed per delivered second, rounded up to the cent once.
+
+### How much below Kling's own price is it?
+
+<!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end -->, for every account. Kling's own API price for Kling 4.5 is $0.066 a second at 480p and $0.246 at 1080p (read December 24, 2026).
+
+### What does a 5-second, 10-second or 45-second Kling 4.5 video cost?
+
+A 5-second clip costs <!-- prices:start clip model=kling-4.5 seconds=5 -->$0.15 at 480p and $0.70 at 1080p<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=kling-4.5 seconds=10 -->$0.30 at 480p and $1.40 at 1080p<!-- prices:end -->. A 45-second clip costs <!-- prices:start clip model=kling-4.5 seconds=45 -->$1.33 at 480p and $6.30 at 1080p<!-- prices:end -->.
+
+### What does $10 buy?
+
+About <!-- prices:start buys model=kling-4.5 usd=10 -->338 seconds at 480p or 71 at 1080p<!-- prices:end -->. $10 is the smallest top-up.
+
+### How do I get a Kling 4.5 API key?
+
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "kling-4.5"` to `POST /v1/video/generations`.
+
+### Kling 4.5 or Kling 4.0 on the API: what differs?
+
+Kling 4.5 takes text and frames only; Kling 4.0 also takes references, up to 10 images and 5 videos. Kling 4.5 runs 3–45 seconds, always with sound; Kling 4.0 runs 4–30 seconds, with sound on or off. Kling 4.5 renders <!-- prices:start sizes model=kling-4.5 -->480p and 1080p<!-- prices:end -->, Kling 4.0 <!-- prices:start sizes model=kling-4.0 -->720p and 1080p<!-- prices:end -->. Per second at 1080p: <!-- prices:start rate model=kling-4.5 resolution=1080p -->$0.1398<!-- prices:end --> on Kling 4.5 and <!-- prices:start rate model=kling-4.0 resolution=1080p -->$0.1355<!-- prices:end --> on Kling 4.0. Both are on the same key, with the same request: [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api).
+
+### How long can one Kling 4.5 clip be?
+
 3 to 45 seconds, in whole seconds, as one take. Send the length as `duration`.
 
-**Does Kling 4.5 take reference images?**
+### Does Kling 4.5 take reference images?
+
 No. It starts from text, a first frame, or a first and a last frame; a request with references is refused. Kling 4.0 takes up to 10 images and 5 videos, on the same key: [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api).
 
-**Can I turn the sound off?**
+### Can I turn the sound off?
+
 No. Every Kling 4.5 clip has sound, and `generate_audio: false` is refused.
 
-**Can Kling 4.5 edit or extend a clip?**
+### Can Kling 4.5 edit or extend a clip?
+
 No. It takes no `task`. Seedance 2.5 does both.
+
+### Can I call Kling 4.5 from Python or ComfyUI?
+
+Yes. From Python, send `POST /v1/video/generations` with `"model": "kling-4.5"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `kling-4.5` in their model dropdown and run on the same API key.
 
 ### Is Kling 4.5 on OpenRouter?
 
