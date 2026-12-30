@@ -1,6 +1,6 @@
 # Kling 4.5 API
 
-Kling 4.5 costs <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, sound included: <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> below the official price. Kling's own API price: $0.066 and $0.246 (read December 27, 2026).
+loopling sells the Kling 4.5 API pay as you go, with no subscription: <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, sound included, <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> below the official price. Kling's own API price: $0.066 and $0.246 (read December 27, 2026).
 
 **One take, up to 45 seconds, with sound.**
 Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
