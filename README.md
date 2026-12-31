@@ -17,7 +17,7 @@ Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, 
 
 > One unbroken 45-second take, no cuts. Golden hour on a high sea cliff: a girl in a yellow raincoat lets go of a red paper kite. The camera follows the kite as it sails off the cliff, dives down the rock face past a thin waterfall, skims low over turquoise waves beside a white sailing boat, loops once around its mast, then climbs high into the sky to reveal the whole coastline glowing at sunset. Smooth continuous aerial camera, photoreal, cinematic light, rich color.
 
-## Kling 4.5 API price per second
+## Kling 4.5 API pricing per second
 
 <!-- prices:start official models=kling-4.5 -->
 | Model | Resolution | Official price | loopling | Below official |
@@ -32,7 +32,7 @@ A 5-second clip: <!-- prices:start clip5 model=kling-4.5 -->$0.15 at 480p and $0
 
 The official price is Kling's own API price for Kling 4.5, on [Kling's pricing page](https://kling.ai/dev/pricing).
 
-What a video costs, from 5 seconds to a minute, with Kling 4.0 beside Kling 4.5: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing).
+What a video costs, from 5 seconds to a minute, with Kling 4.0 beside Kling 4.5: [Kling API pricing](https://loopling.ai/developers/guides/kling-api-pricing). Every length up to 45 seconds as a table: [docs/pricing.md](docs/pricing.md).
 
 ## At a glance
 
