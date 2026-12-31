@@ -3,7 +3,7 @@
 loopling sells the Kling 4.5 API pay as you go, with no subscription: <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, sound included, <!-- prices:start below model=kling-4.5 -->43% to 55%<!-- prices:end --> below the official price. Kling's own API price: $0.066 and $0.246 (read December 27, 2026).
 
 **One take, up to 45 seconds, with sound.**
-Kling 4.5 by REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
+By REST API: a prompt, a first frame, or a first and a last frame in, an MP4 out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/kling-4.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
@@ -246,7 +246,7 @@ About <!-- prices:start buys model=kling-4.5 usd=10 -->338 seconds at 480p or 71
 
 ### How do I get a Kling 4.5 API key?
 
-Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "kling-4.5"` to `POST /v1/video/generations`.
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, from $10, and create a key: no waitlist and no contract. Kling 4.5 then costs <!-- prices:start line model=kling-4.5 -->$0.0295 a second at 480p and $0.1398 at 1080p<!-- prices:end -->, pay as you go. Send `"model": "kling-4.5"` to `POST /v1/video/generations`.
 
 ### Kling 4.5 or Kling 4.0 on the API: what differs?
 
