@@ -49,7 +49,7 @@ What a video costs, from 5 seconds to a minute, with Kling 4.0 beside Kling 4.5:
 
 ## What it does not take
 
-- **No references.** `reference_image_urls`, `reference_video_urls` and `reference_audio_urls` are refused. For references, use Kling 4.0 ([kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api)), Seedance 2.5, HappyWan, MAGI-2 or Muse Video 2.
+- **No references.** `reference_image_urls`, `reference_video_urls` and `reference_audio_urls` are refused. For references, use Kling 4.0 ([kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api)), Seedance 2.5, Wan 3.0 ([wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api)), HappyWan, MAGI-2 or Muse Video 2.
 - **No silent clips.** Leave `generate_audio` out: `false` is refused.
 - **No `adaptive` ratio.** Send one of the six fixed ratios.
 - **No 720p or 4K.** `480p` or `1080p` only.
@@ -311,7 +311,7 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=kling-4.5 -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [Model page](https://loopling.ai/developers/models/wan-3.0) |
+| Wan 3.0 | `wan-3.0` | $0.0770 at 720p | 4–15 s | [wan-3.0-api](https://github.com/loopling-ai/wan-3.0-api) |
 | MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
