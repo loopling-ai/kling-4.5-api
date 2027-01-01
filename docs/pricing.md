@@ -15,7 +15,7 @@ loopling sells the Kling 4.5 API pay as you go, with no subscription: <!-- price
 | 30 s | $0.89 | $4.20 |
 | 45 s | $1.33 | $6.30 |
 
-Kling 4.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
+Kling 4.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 A prompt alone, a first frame, or a first and a last frame: the same price. A failed clip costs nothing.
@@ -28,7 +28,7 @@ A prompt alone, a first frame, or a first and a last frame: the same price. A fa
 | Kling 4.5 | 480p | $0.0660 | $0.0295 | 55% |
 | Kling 4.5 | 1080p | $0.2460 | $0.1398 | 43% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 The official price is Kling's own API price, on [Kling's pricing page](https://kling.ai/dev/pricing).
@@ -41,7 +41,7 @@ The official price is Kling's own API price, on [Kling's pricing page](https://k
 | Kling 4.5 | 3,389 s | – | 715 s |
 | Kling 4.0 | – | 1,104 s | 738 s |
 
-Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
+Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ## Read the price in code
